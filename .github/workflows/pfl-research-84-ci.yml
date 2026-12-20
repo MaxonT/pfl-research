@@ -1,0 +1,12 @@
+name: Documentation build
+on:
+  push:
+    branches: ['tmp/ci-*']
+jobs:
+  docs:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/python-install
+      - run: poetry install --only docs
+      - run: make docs
